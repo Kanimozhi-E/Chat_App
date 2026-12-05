@@ -8,7 +8,7 @@ export const connectDB = async ()=>{
         dns.setServers(['8.8.8.8', '8.8.4.4']);
 
         mongoose.connection.on('connected',()=>console.log('Database Connected'))
-        await mongoose.connect(`${process.env.MONGO_URI}/chat-app1`)
+        await mongoose.connect(`${process.env.MONGO_URL}/chat-app1`)
     }catch(error){
         console.error(error);
     }
