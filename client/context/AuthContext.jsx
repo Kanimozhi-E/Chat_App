@@ -64,6 +64,7 @@ export const AuthProvider = ({ children })=>{
      const updateProfile = async (body)=>{
         try{
            const { data } = await axios.put("/api/auth/update-profile", body);
+           
            if(data.success){
               setAuthUser(data.user);
               toast.success("Proflie updated successfully");
@@ -94,13 +95,17 @@ export const AuthProvider = ({ children })=>{
         if(token){
             axios.defaults.headers.common["token"] = token;
         }
+        checkAuth();
      },[])
 
      const value = {
         axios,
         authUser,
         onlineUsers,
-        socket
+        socket,
+        login,
+        logout,
+        updateProfile
      }
 
      return(
