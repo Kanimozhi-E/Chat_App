@@ -76,20 +76,23 @@ export const AuthProvider = ({ children })=>{
      }
 
      //Connect socket function to handle socket connection and online users updates
-     const connectSocket = (userData)=>{
-        if(!userData || socket?.connected) return;
-        const newSocket = io(backendUrl,{
-            query:{
-                userId: userData._id,
-            }
-        });
-        newSocket.connect();
-        setSocket(newSocket);
+    const connectSocket = (userData) => {
+    if (!userData || socket?.connected) return;
 
-        newSocket.on("getOnlineUsers",(userIds)=>{
-            setOnlineUsers(userIds);
-        })
-     }
+    const newSocket = io(backendUrl, {
+        autoConnect: false,
+        query: {
+            userId: userData._id,
+        }
+    });
+
+    newSocket.on("getOnlineUsers", (userIds) => {
+        setOnlineUsers(userIds);
+    });
+
+    newSocket.connect();
+    setSocket(newSocket);
+};
 
      useEffect(()=>{
         if(token){
