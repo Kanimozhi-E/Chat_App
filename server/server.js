@@ -38,7 +38,7 @@
 
  //Middleware setup
  app.use(cors());
- app.use(express.json({ limit: "4mb" }));
+ app.use(express.json({ limit: "10mb" }));
 
  //Routes setup
  app.use("/api/status", (req, res) => {

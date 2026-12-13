@@ -8,7 +8,7 @@ export const signup = async (req,res)=>{
     const {fullName, email,password,bio} = req.body;
 
     try{
-        if(!fullName || !email || !passowrd || !bio){
+        if(!fullName || !email || !password || !bio){
             return res.json({success:false,message: "Missing Details"})
         }
 
@@ -72,14 +72,17 @@ export const updateProfile = async(req,res)=>{
          updatedUser = await User.findByIdAndUpdate(userId,{bio,fullName},{new:true});
        }
        else{
+          console.log("Starting Cloudinary upload...");
           const upload = await cloudinary.uploader.upload(profilePic);
+          console.log("Cloudinary upload successful!");
+          console.log("Uploaded URL:", upload.secure_url);
 
           updatedUser = await User.findByIdAndUpdate(userId,{profilePic:upload.secure_url,bio,fullName},{new:true});
        }
        res.json({success:true, user:updatedUser})
     }
-    catch(error){
-        console.log(error.message);
-        res.json({success:false, message:error.message})
-    }
+    catch (error) {
+       console.log(error.message);
+       res.json({success:false, message:error.message})
+     }
 }
